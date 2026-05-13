@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Wheel | Premium Edition</title>
+    <!-- Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Arka plan görseli için ek kapsayıcı (gradienti bozmadan üzerine biner) -->
+    <div class="bg-layer" id="bg-layer"></div>
+
+    <main class="app-layout">
+        <!-- SOL/ÜST: Çark Alanı -->
+        <section class="wheel-section">
+            <header class="app-header">
+                <img src="assets/logo.png" alt="Logo" class="logo" id="logo-img" onerror="this.style.display='none'">
+                <h1 class="title">Decision Wheel</h1>
+                <p class="subtitle">Can't decide? Add your options and spin the wheel!</p>
+            </header>
+
+            <div class="wheel-wrapper">
+                <div class="wheel-pointer-container">
+                    <div class="wheel-pointer" id="wheel-pointer"></div>
+                </div>
+                
+                <div class="wheel-glow"></div>
+                <canvas id="wheel" width="500" height="500"></canvas>
+                
+                <div class="wheel-center-container">
+                    <div class="wheel-center" id="wheel-center"></div>
+                </div>
+            </div>
+            
+            <button id="spin-btn" class="btn-spin">Spin the Wheel</button>
+        </section>
+
+        <!-- SAĞ/ALT: Kontrol Paneli -->
+        <aside class="panel-section">
+            <!-- Seçenekler Kartı -->
+            <div class="glass-card options-card">
+                <h2 class="card-title">Options</h2>
+                <div class="input-wrapper">
+                    <input type="text" id="option-input" placeholder="Add a new option..." autocomplete="off" maxlength="30">
+                    <button id="add-btn" class="btn-icon" title="Add">
+                        <!-- Plus Icon SVG -->
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                </div>
+                <ul id="options-list" class="custom-scrollbar list-container"></ul>
+                <div class="card-footer">
+                    <span id="options-count" class="item-count">0 options</span>
+                    <button id="clear-options-btn" class="btn-text text-danger">Clear All</button>
+                </div>
+            </div>
+
+            <!-- Geçmiş Kartı -->
+            <div class="glass-card history-card">
+                <h2 class="card-title">Result History</h2>
+                <ul id="history-list" class="custom-scrollbar list-container"></ul>
+                <div class="card-footer">
+                    <button id="clear-history-btn" class="btn-text">Clear History</button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Sonuç Modalı -->
+    <div id="result-modal" class="modal-backdrop">
+        <div class="modal-glass">
+            <div class="modal-glow"></div>
+            <p class="modal-subtitle">The wheel has spoken!</p>
+            <h2 id="result-text" class="modal-winner">Winner</h2>
+            <div class="modal-actions">
+                <button id="close-modal-btn" class="btn-outline">Close</button>
+                <button id="spin-again-btn" class="btn-spin btn-spin-small">Spin Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
